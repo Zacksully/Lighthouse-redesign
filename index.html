@@ -73,23 +73,33 @@
         .nav-container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 1rem 1.5rem;
+            padding: 0.85rem 1.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
         .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .logo img {
+            height: 46px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .logo-fallback {
             font-family: 'Oswald', sans-serif;
             font-size: 1.5rem;
             font-weight: 700;
             color: var(--text-light);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
         }
 
-        .logo span {
+        .logo-fallback span {
             color: var(--accent-gold);
         }
 
@@ -603,8 +613,13 @@
     <!-- Header Navigation -->
     <header>
         <div class="nav-container">
-            <a href="#" class="logo">
-                THE <span>LIGHTHOUSE</span>
+            <a href="#" class="logo" aria-label="The Lighthouse Home">
+                <img
+                    src="images/logo.png"
+                    alt="The Lighthouse Logo"
+                    onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='images/logo.jpg';}else{this.style.display='none';document.getElementById('logoFallback').style.display='inline';}"
+                >
+                <span id="logoFallback" class="logo-fallback" style="display:none;">THE <span>LIGHTHOUSE</span></span>
             </a>
             <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
             <ul class="nav-links" id="navLinks">
@@ -664,7 +679,12 @@
 
                 <!-- Card 3: Pool Tables -->
                 <div class="activity-card">
-                    <img src="https://images.unsplash.com/photo-1589801258579-18e091f4ca26?auto=format&fit=crop&w=800&q=80" alt="Pool Tables" class="activity-img">
+                    <img
+                        src="images/pool-table.jpg"
+                        alt="Pool Tables"
+                        class="activity-img"
+                        onerror="if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src='images/pool-table.png';}"
+                    >
                     <div class="activity-body">
                         <h3>Pool Tables</h3>
                         <p>Rack 'em up on our tournament-grade billiard tables. Perfect for casual games, date nights, and weekend hangouts.</p>
@@ -674,7 +694,12 @@
 
                 <!-- Card 4: Darts -->
                 <div class="activity-card">
-                    <img src="https://images.unsplash.com/photo-1544281679-858380b68a3e?auto=format&fit=crop&w=800&q=80" alt="Dartboards" class="activity-img">
+                    <img
+                        src="images/dartboard.jpg"
+                        alt="Dartboards"
+                        class="activity-img"
+                        onerror="this.src='https://placehold.co/800x500/1e293b/eab308?text=Darts+%26+Lounge'"
+                    >
                     <div class="activity-body">
                         <h3>Darts & Lounge</h3>
                         <p>Step up to the oche. Grab a drink from the bar and challenge your crew to cricket or 501 in our social gaming zone.</p>
